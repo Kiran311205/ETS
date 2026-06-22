@@ -118,7 +118,7 @@ const LeavePage = () => {
   const { leaves, applyLeave, fetchLeaves, fetchLeaveBalance, getEmployeeLeaves, getLeaveBalance } = useLeaveStore();
   const [showModal, setShowModal] = useState(false);
   const [filterStatus, setFilterStatus] = useState('all');
-  const [activeTab, setActiveTab] = useState('history'); 
+  const [activeTab, setActiveTab] = useState('history');
 
   useEffect(() => {
     fetchLeaves();
@@ -170,7 +170,7 @@ const LeavePage = () => {
                 </div>
                 <div className="text-right">
                   <p className={`text-3xl font-bold ${cfg.text}`}>{bal.remaining}</p>
-                  <p className="text-xs text-gray-500">of {bal.total} days left</p>
+                  <p className="text-xs text-gray-500">of {bal.total} days total</p>
                 </div>
               </div>
               <div className="h-2 bg-white/70 rounded-full overflow-hidden">

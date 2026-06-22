@@ -42,9 +42,9 @@ class RegisterSerializer(serializers.Serializer):
 
     def create(self, validated_data):
         return CustomUser.objects.create_user(
-            email=validated_data['email'],
+            email=validated_data['email'].strip().lower(),
             password=validated_data['password'],
-            full_name=validated_data['fullName'],
+            full_name=validated_data['fullName'].strip(),
             role='employee',
             status='pending',
         )
@@ -54,8 +54,13 @@ class LoginSerializer(serializers.Serializer):
     email = serializers.EmailField()
     password = serializers.CharField()
 
+    def validate_email(self, value):
+        return value.strip().lower()
+
     def validate(self, data):
-        user = authenticate(username=data['email'], password=data['password'])
+        email = data['email'].strip().lower()
+        password = data['password']
+        user = authenticate(username=email, password=password)
         if not user:
             raise serializers.ValidationError('Invalid email or password.')
         if user.status == 'pending':
